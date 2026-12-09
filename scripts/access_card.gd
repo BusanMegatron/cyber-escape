@@ -14,3 +14,9 @@ func _ready() -> void:
 	shape.size = Vector2(30, 20)
 	collision.shape = shape
 	add_child(collision)
+	body_entered.connect(_on_body_entered)
+
+func _on_body_entered(body: Node2D) -> void:
+	if body is CharacterBody2D:
+		print("Access card collected!")
+		queue_free()
