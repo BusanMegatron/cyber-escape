@@ -4,11 +4,13 @@ extends Node2D
 const WALL_SCENE = preload("res://scenes/wall.tscn")
 const WALL_SIZE = 40
 const ACCESS_CARD = preload("res://scripts/access_card.gd")
+const HUD = preload("res://scripts/hud.gd")
 
 func _ready() -> void:
 	generate_room()
 	generate_obstacles()
 	spawn_access_card(Vector2(800, 390))
+	add_child(HUD.new())
 
 
 func create_wall(pos: Vector2) -> void:
