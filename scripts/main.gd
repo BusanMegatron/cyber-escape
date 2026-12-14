@@ -5,12 +5,14 @@ const WALL_SCENE = preload("res://scenes/wall.tscn")
 const WALL_SIZE = 40
 const ACCESS_CARD = preload("res://scripts/access_card.gd")
 const HUD = preload("res://scripts/hud.gd")
+const DOOR = preload("res://scripts/door.gd")
 
 func _ready() -> void:
 	generate_room()
 	generate_obstacles()
 	spawn_access_card(Vector2(800, 390))
 	add_child(HUD.new())
+	spawn_door(Vector2(480, 60))
 
 
 func create_wall(pos: Vector2) -> void:
@@ -43,3 +45,8 @@ func spawn_access_card(pos: Vector2) -> void:
 	var card = ACCESS_CARD.new()
 	card.position = pos
 	add_child(card)
+
+func spawn_door(pos: Vector2) -> void:
+	var door = DOOR.new()
+	door.position = pos
+	add_child(door)
